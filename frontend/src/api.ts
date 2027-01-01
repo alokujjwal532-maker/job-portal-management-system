@@ -1,6 +1,6 @@
-export const API =
+export const API = (
     import.meta.env.VITE_API_URL ||
-    "http://localhost:5000/api";
+    "http://localhost:5000/api"
 ).replace(/\/+$/, "");
 
 // Common fetch function with session handling
@@ -14,9 +14,6 @@ export async function apiFetch(
     const authHeader = new Headers(
         options.headers
     ).get("Authorization");
-
-    // Logout only if an authenticated
-    // request fails with 401
 
     if (response.status === 401 && authHeader) {
 
@@ -34,6 +31,7 @@ export async function apiFetch(
                 session &&
                 authHeader === `Bearer ${session.token}`
             ) {
+
                 sessionStorage.removeItem(
                     "jobPortalAuth"
                 );
